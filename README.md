@@ -26,11 +26,12 @@ created under `~/proj/kms/notes`.
 Telescope's live grep requires `ripgrep` (`rg`) on `PATH`; run it with
 `<leader>fg` (space, then `fg`) or `:Telescope live_grep`.
 
-Inline suggestions come from two sources:
+GitHub Copilot (`copilot.vim`) shows inline suggestions automatically; `<Tab>`
+accepts. Run `:Copilot setup` once to sign in.
 
-- GitHub Copilot (`copilot.vim`) suggests automatically; `<Tab>` accepts. Run
-  `:Copilot setup` once to sign in.
-- Claude (`lua/config/claude_inline.lua`) suggests on request in insert mode:
-  `<A-y>` requests, `<A-a>` accepts, `<A-l>` accepts the first line, `<A-e>`
-  dismisses. It runs the `claude` CLI, which must be on `PATH` and logged in, and
-  counts towards that Claude subscription's usage limits.
+`claudecode.nvim` runs Claude Code in a side panel. It needs the `claude` CLI on
+`PATH`, and uses the account that is logged in there. `<leader>` is space:
+
+- `<leader>ac` shows or hides Claude, `<leader>aC` continues the last conversation
+- `<leader>as` sends the selection, `<leader>ab` adds the current file
+- `<leader>aa` accepts and `<leader>ad` rejects a proposed edit

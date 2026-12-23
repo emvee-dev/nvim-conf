@@ -1,5 +1,4 @@
 require("config.lazy")
-require("config.claude_inline")
 vim.opt.number = true
 vim.opt.relativenumber = true
 vim.api.nvim_create_autocmd("FileType", {
