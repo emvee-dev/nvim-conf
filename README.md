@@ -25,3 +25,13 @@ created under `~/proj/kms/notes`.
 
 Telescope's live grep requires `ripgrep` (`rg`) on `PATH`; run it with
 `<leader>fg` (space, then `fg`) or `:Telescope live_grep`.
+
+GitHub Copilot (`copilot.vim`) shows inline suggestions automatically; `<Tab>`
+accepts. Run `:Copilot setup` once to sign in.
+
+`claudecode.nvim` runs Claude Code in a side panel. It needs the `claude` CLI on
+`PATH`, and uses the account that is logged in there. `<leader>` is space:
+
+- `<leader>ac` shows or hides Claude, `<leader>aC` continues the last conversation
+- `<leader>as` sends the selection, `<leader>ab` adds the current file
+- `<leader>aa` accepts and `<leader>ad` rejects a proposed edit
