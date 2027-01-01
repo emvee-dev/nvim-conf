@@ -25,3 +25,8 @@ created under `~/proj/kms/notes`.
 
 Telescope's live grep requires `ripgrep` (`rg`) on `PATH`; run it with
 `<leader>fg` (space, then `fg`) or `:Telescope live_grep`.
+
+Terraform/OpenTofu files (`.tf`, `.tofu`, `.tfvars`) use `tofu-ls` for completion,
+hover and validation, and `tflint` for linting. Mason installs both. Problems show
+at the end of the line, and files are formatted on save. Run `tofu init` in a
+module to get full validation. `tofu` must be on `PATH`.
