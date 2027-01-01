@@ -9,7 +9,16 @@ return {
       vim.filetype.add({ extension = { tf = "terraform", tofu = "terraform" } })
 
       vim.lsp.config("tofu_ls", {
+        -- Outside a Git repo or initialised module, use the file's own folder;
+        -- without a folder tofu-ls warns and runs with reduced features.
+        -- Not for ~ itself, which would make it scan the whole home folder.
+        root_dir = function(bufnr, on_dir)
+          local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+          local root = vim.fs.root(bufnr, { ".terraform", ".git" })
+          on_dir(root or (dir ~= vim.env.HOME and dir or nil))
+        end,
         init_options = {
+          ignoreSingleFileWarning = true,
           experimentalFeatures = {
             validateOnSave = true, -- needs `tofu init` in the module
             prefillRequiredFields = true,
